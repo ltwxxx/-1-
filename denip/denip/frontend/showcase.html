@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>报价检索系统｜项目展示</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(255, 255, 255, 0.1);
+        --panel-strong: rgba(255, 255, 255, 0.16);
+        --text: #f7fbff;
+        --muted: #a9b8d2;
+        --blue: #5cc8ff;
+        --cyan: #6fffe9;
+        --violet: #9b7bff;
+        --gold: #ffd166;
+        --green: #5ef38c;
+        --red: #ff6b8a;
+        font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 10% 10%, rgba(92, 200, 255, 0.24), transparent 28%),
+          radial-gradient(circle at 88% 4%, rgba(155, 123, 255, 0.25), transparent 32%),
+          radial-gradient(circle at 70% 78%, rgba(111, 255, 233, 0.18), transparent 30%),
+          linear-gradient(135deg, #07111f 0%, #0b1530 48%, #111827 100%);
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 54px 54px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 86%);
+      }
+
+      .orb {
+        position: fixed;
+        width: 420px;
+        height: 420px;
+        border-radius: 999px;
+        filter: blur(30px);
+        opacity: 0.32;
+        pointer-events: none;
+        animation: float 12s ease-in-out infinite;
+      }
+
+      .orb.one {
+        left: -140px;
+        top: 180px;
+        background: var(--cyan);
+      }
+
+      .orb.two {
+        right: -160px;
+        bottom: 80px;
+        background: var(--violet);
+        animation-delay: -4s;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: inline-flex;
+        gap: 12px;
+        align-items: center;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+      }
+
+      .logo {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 14px;
+        color: #06111e;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        box-shadow: 0 12px 34px rgba(92, 200, 255, 0.35);
+      }
+
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+        margin-left: 24px;
+        font-size: 14px;
+      }
+
+      .nav a:hover {
+        color: var(--text);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 44px;
+        align-items: center;
+        min-height: 680px;
+        padding: 62px 0 84px;
+      }
+
+      .tag {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        padding: 9px 14px;
+        border: 1px solid rgba(111, 255, 233, 0.34);
+        border-radius: 999px;
+        color: #d8fff8;
+        background: rgba(111, 255, 233, 0.08);
+        box-shadow: inset 0 0 20px rgba(111, 255, 233, 0.08);
+      }
+
+      .tag span {
+        width: 8px;
+        height: 8px;
+        border-radius: 99px;
+        background: var(--green);
+        box-shadow: 0 0 18px var(--green);
+      }
+
+      h1 {
+        margin: 24px 0 18px;
+        max-width: 760px;
+        font-size: clamp(42px, 7vw, 82px);
+        line-height: 0.98;
+        letter-spacing: -0.06em;
+      }
+
+      .gradient-text {
+        background: linear-gradient(120deg, #ffffff 12%, var(--cyan), var(--blue), var(--violet));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        max-width: 680px;
+        margin: 0 0 32px;
+        color: #c3cee2;
+        font-size: 19px;
+        line-height: 1.8;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        border-radius: 16px;
+        color: #06111e;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        box-shadow: 0 18px 46px rgba(92, 200, 255, 0.32);
+        text-decoration: none;
+        font-weight: 900;
+      }
+
+      .button.secondary {
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 42px;
+      }
+
+      .metric,
+      .glass-card,
+      .feature,
+      .step,
+      .demo-panel,
+      .timeline-card {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: linear-gradient(180deg, var(--panel-strong), rgba(255, 255, 255, 0.06));
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+        backdrop-filter: blur(20px);
+      }
+
+      .metric {
+        padding: 20px;
+        border-radius: 22px;
+      }
+
+      .metric strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 30px;
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .dashboard {
+        position: relative;
+        min-height: 560px;
+      }
+
+      .glass-card {
+        position: absolute;
+        border-radius: 28px;
+        overflow: hidden;
+      }
+
+      .glass-card.main {
+        inset: 30px 0 auto 36px;
+        width: min(520px, 92%);
+        padding: 24px;
+      }
+
+      .glass-card.side {
+        right: 0;
+        bottom: 54px;
+        width: 300px;
+        padding: 20px;
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .glass-card.mini {
+        left: 0;
+        bottom: 16px;
+        width: 250px;
+        padding: 18px;
+        animation: float 9s ease-in-out infinite reverse;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .dots {
+        display: flex;
+        gap: 7px;
+      }
+
+      .dots i {
+        width: 10px;
+        height: 10px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      .search-box {
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        background: rgba(5, 12, 24, 0.46);
+      }
+
+      .search-box small,
+      .label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+      }
+
+      .search-box strong {
+        display: block;
+        font-size: 21px;
+      }
+
+      .pipeline {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .pipe-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .pulse {
+        width: 10px;
+        height: 10px;
+        border-radius: 99px;
+        background: var(--green);
+        box-shadow: 0 0 0 rgba(94, 243, 140, 0.7);
+        animation: pulse 1.8s infinite;
+      }
+
+      .score-ring {
+        display: grid;
+        width: 132px;
+        height: 132px;
+        margin: 8px auto 16px;
+        place-items: center;
+        border-radius: 50%;
+        background: conic-gradient(var(--green) 0 88%, rgba(255, 255, 255, 0.16) 88% 100%);
+      }
+
+      .score-ring b {
+        display: grid;
+        width: 96px;
+        height: 96px;
+        place-items: center;
+        border-radius: 50%;
+        background: #101b2d;
+        font-size: 28px;
+      }
+
+      section {
+        padding: 78px 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .section-title h2 {
+        margin: 0;
+        max-width: 720px;
+        font-size: clamp(32px, 4vw, 52px);
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+      }
+
+      .section-title p {
+        max-width: 420px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .feature {
+        position: relative;
+        min-height: 230px;
+        padding: 24px;
+        border-radius: 26px;
+        overflow: hidden;
+      }
+
+      .feature::after {
+        content: "";
+        position: absolute;
+        right: -44px;
+        top: -44px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(111, 255, 233, 0.25), transparent 70%);
+      }
+
+      .icon {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 24px;
+        place-items: center;
+        border-radius: 16px;
+        color: #06111e;
+        background: linear-gradient(135deg, var(--gold), var(--cyan));
+        font-weight: 900;
+      }
+
+      .feature h3,
+      .step h3,
+      .timeline-card h3 {
+        margin: 0 0 12px;
+        font-size: 21px;
+      }
+
+      .feature p,
+      .step p,
+      .timeline-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+
+      .step {
+        position: relative;
+        padding: 24px;
+        border-radius: 26px;
+      }
+
+      .step b {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        margin-bottom: 20px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        color: #06111e;
+        background: var(--cyan);
+      }
+
+      .demo {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 18px;
+      }
+
+      .demo-panel {
+        border-radius: 28px;
+        padding: 24px;
+      }
+
+      .mock-form {
+        display: grid;
+        gap: 14px;
+      }
+
+      .input-line {
+        padding: 15px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
+        color: #d9e6ff;
+        background: rgba(0, 0, 0, 0.18);
+      }
+
+      .result-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .result-row:last-child {
+        border-bottom: 0;
+      }
+
+      .badge {
+        display: inline-flex;
+        padding: 7px 10px;
+        border-radius: 999px;
+        color: #03120b;
+        background: var(--green);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .badge.warn {
+        color: #211500;
+        background: var(--gold);
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .timeline-card {
+        padding: 26px;
+        border-radius: 28px;
+      }
+
+      .footer {
+        padding: 48px 0 74px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        animation: reveal 0.9s ease forwards;
+      }
+
+      .delay-1 { animation-delay: 0.12s; }
+      .delay-2 { animation-delay: 0.24s; }
+      .delay-3 { animation-delay: 0.36s; }
+      .delay-4 { animation-delay: 0.48s; }
+
+      @keyframes reveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-22px) rotate(1deg); }
+      }
+
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(94, 243, 140, 0.65); }
+        70% { box-shadow: 0 0 0 13px rgba(94, 243, 140, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(94, 243, 140, 0); }
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .demo {
+          grid-template-columns: 1fr;
+        }
+
+        .dashboard {
+          min-height: 650px;
+        }
+
+        .features,
+        .steps,
+        .timeline,
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .wrap {
+          width: min(100% - 28px, 1180px);
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .features,
+        .steps,
+        .timeline,
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+
+        .glass-card.main,
+        .glass-card.side,
+        .glass-card.mini {
+          position: relative;
+          inset: auto;
+          width: 100%;
+          margin-bottom: 16px;
+        }
+
+        .dashboard {
+          min-height: auto;
+        }
+      }
+      .slide-deck {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .slides {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .slide {
+        position: relative;
+        flex: 0 0 100%;
+        min-width: 100%;
+        height: 100vh;
+        padding: clamp(34px, 6vw, 76px);
+        display: grid;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .slide::before {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 34px;
+        pointer-events: none;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      }
+
+      .slide-content {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, 100%);
+        margin: 0 auto;
+      }
+
+      .slide-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+        padding: 9px 14px;
+        border: 1px solid rgba(111, 255, 233, 0.35);
+        border-radius: 999px;
+        color: #d8fff8;
+        background: rgba(111, 255, 233, 0.08);
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .slide-kicker::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 16px var(--green);
+      }
+
+      .slide h1,
+      .slide h2 {
+        margin: 0;
+        letter-spacing: -0.055em;
+        line-height: 0.98;
+      }
+
+      .slide h1 {
+        max-width: 930px;
+        font-size: clamp(48px, 7.4vw, 96px);
+      }
+
+      .slide h2 {
+        max-width: 900px;
+        font-size: clamp(40px, 5.5vw, 76px);
+      }
+
+      .slide-lead {
+        max-width: 780px;
+        margin: 28px 0 0;
+        color: #c5d3ea;
+        font-size: clamp(18px, 2vw, 25px);
+        line-height: 1.75;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 0.95fr;
+        gap: 42px;
+        align-items: center;
+      }
+
+      .ppt-cards,
+      .ppt-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .ppt-grid.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .ppt-grid.four {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .ppt-card {
+        position: relative;
+        min-height: 170px;
+        padding: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 28px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.06));
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.26);
+        backdrop-filter: blur(20px);
+        overflow: hidden;
+      }
+
+      .ppt-card::after {
+        content: "";
+        position: absolute;
+        right: -40px;
+        top: -40px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(111, 255, 233, 0.25), transparent 70%);
+      }
+
+      .ppt-card strong {
+        display: block;
+        margin-bottom: 12px;
+        font-size: clamp(22px, 2.4vw, 32px);
+      }
+
+      .ppt-card p,
+      .ppt-card li {
+        color: var(--muted);
+        font-size: clamp(15px, 1.35vw, 18px);
+        line-height: 1.7;
+      }
+
+      .ppt-card ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .number {
+        display: inline-grid;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 22px;
+        place-items: center;
+        border-radius: 16px;
+        color: #06111e;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        font-weight: 900;
+      }
+
+      .flow-line {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+        margin-top: 38px;
+      }
+
+      .flow-step {
+        position: relative;
+        min-height: 190px;
+        padding: 24px;
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .flow-step:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        right: -16px;
+        top: 50%;
+        color: var(--cyan);
+        font-size: 26px;
+        font-weight: 900;
+        transform: translateY(-50%);
+      }
+
+      .mock-window {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 30px;
+        background: rgba(6, 13, 27, 0.62);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.36);
+        overflow: hidden;
+      }
+
+      .mock-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .mock-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.36);
+      }
+
+      .mock-body {
+        padding: 22px;
+      }
+
+      .data-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .data-row:last-child {
+        border-bottom: 0;
+      }
+
+      .data-row span {
+        color: var(--muted);
+      }
+
+      .pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        color: #03120b;
+        background: var(--green);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .pill.warn {
+        color: #211500;
+        background: var(--gold);
+      }
+
+      .progress {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 20;
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+        transition: width 0.35s ease;
+      }
+
+      .deck-controls {
+        position: fixed;
+        right: 30px;
+        bottom: 26px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .deck-btn {
+        width: 46px;
+        height: 46px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 16px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(18px);
+        cursor: pointer;
+        font-size: 20px;
+      }
+
+      .deck-btn:hover {
+        background: rgba(111, 255, 233, 0.18);
+      }
+
+      .counter {
+        min-width: 72px;
+        color: var(--muted);
+        text-align: center;
+        font-weight: 800;
+      }
+
+      .dots-nav {
+        position: fixed;
+        left: 50%;
+        bottom: 34px;
+        z-index: 20;
+        display: flex;
+        gap: 10px;
+        transform: translateX(-50%);
+      }
+
+      .dot-btn {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.28);
+        cursor: pointer;
+        transition: width 0.25s ease, background 0.25s ease;
+      }
+
+      .dot-btn.active {
+        width: 32px;
+        background: var(--cyan);
+      }
+
+      .hint {
+        position: fixed;
+        left: 30px;
+        bottom: 30px;
+        z-index: 20;
+        color: rgba(255, 255, 255, 0.52);
+        font-size: 13px;
+      }
+
+      .slide.active .animate-in {
+        animation: pptIn 0.72s ease both;
+      }
+
+      .slide.active .delay-a { animation-delay: 0.08s; }
+      .slide.active .delay-b { animation-delay: 0.18s; }
+      .slide.active .delay-c { animation-delay: 0.28s; }
+      .slide.active .delay-d { animation-delay: 0.38s; }
+
+      @keyframes pptIn {
+        from {
+          opacity: 0;
+          transform: translateY(34px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .slide {
+          overflow-y: auto;
+        }
+
+        .two-col,
+        .ppt-grid.three,
+        .ppt-grid.four,
+        .flow-line {
+          grid-template-columns: 1fr;
+        }
+
+        .flow-step:not(:last-child)::after {
+          display: none;
+        }
+
+        .hint {
+          display: none;
+        }
+      }
+
+      @media print {
+        body {
+          background: #07111f;
+        }
+
+        .slide-deck {
+          height: auto;
+          overflow: visible;
+        }
+
+        .slides {
+          display: block;
+          transform: none !important;
+        }
+
+        .slide {
+          height: 100vh;
+          page-break-after: always;
+        }
+
+        .deck-controls,
+        .dots-nav,
+        .hint,
+        .progress {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+    <main class="slide-deck" aria-label="报价检索系统项目汇报幻灯片">
+      <div class="slides" id="slides">
+        <section class="slide active">
+          <div class="slide-content two-col">
+            <div>
+              <div class="slide-kicker animate-in">工程预算 AI 报价助手</div>
+              <h1 class="animate-in delay-a">报价检索系统</h1>
+              <p class="slide-lead animate-in delay-b">
+                面向工程设计与预算场景，将 Excel 定额库、SQLite 数据库与 AI 模糊匹配结合，自动完成材料识别、候选召回、价格匹配与可解释输出。
+              </p>
+            </div>
+            <div class="mock-window animate-in delay-c">
+              <div class="mock-top"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+              <div class="mock-body">
+                <div class="data-row"><div><strong>输入项目</strong><br /><span>镀锌钢管 DN20｜螺纹连接｜压力试验</span></div><span class="pill">解析中</span></div>
+                <div class="data-row"><div><strong>AI 查库计划</strong><br /><span>材料名称 → 规格型号 → 价格候选 → 排序解释</span></div><span class="pill">自动</span></div>
+                <div class="data-row"><div><strong>输出结果</strong><br /><span>品牌、规格、价格、相似度、调试信息</span></div><span class="pill">可追踪</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-content">
+            <div class="slide-kicker animate-in">业务痛点</div>
+            <h2 class="animate-in delay-a">人工查表慢、文本描述乱、匹配过程难复盘</h2>
+            <div class="ppt-grid three" style="margin-top: 42px;">
+              <article class="ppt-card animate-in delay-b"><span class="number">01</span><strong>材料描述不标准</strong><p>项目名称、特征描述、规格型号混在文本里，人工识别容易漏掉关键条件。</p></article>
+              <article class="ppt-card animate-in delay-c"><span class="number">02</span><strong>报价库维护困难</strong><p>Excel 数据长期堆叠，品牌、国家、人工、关税、海运等成本维度难以统一管理。</p></article>
+              <article class="ppt-card animate-in delay-d"><span class="number">03</span><strong>匹配理由不透明</strong><p>只给出最终价格无法支撑审核，需要保留每一步候选、失败原因和相似度判断。</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-content two-col">
+            <div>
+              <div class="slide-kicker animate-in">解决方案</div>
+              <h2 class="animate-in delay-a">用 AI 把“查价格”升级为标准化、可解释的检索流程</h2>
+              <p class="slide-lead animate-in delay-b">系统将材料要求解析成结构化需求，再基于数据库检索候选材料，最后由 AI 结合 RAG 指导完成排序和理由说明。</p>
+            </div>
+            <div class="ppt-cards">
+              <article class="ppt-card animate-in delay-b"><strong>Excel → SQLite</strong><p>将定额库、装饰专业数据转换为可查询、可维护的数据资产。</p></article>
+              <article class="ppt-card animate-in delay-c"><strong>LangChain + Qwen</strong><p>通过大模型理解项目名称与项目特征，减少纯关键词匹配的误差。</p></article>
+              <article class="ppt-card animate-in delay-d"><strong>RAG + 调试链路</strong><p>保留匹配过程、选择原因、失败原因和人工复核标记。</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-content">
+            <div class="slide-kicker animate-in">系统流程</div>
+            <h2 class="animate-in delay-a">从输入需求到报价结果，形成完整闭环</h2>
+            <div class="flow-line">
+              <article class="flow-step animate-in delay-a"><span class="number">1</span><strong>录入需求</strong><p>项目名称、项目特征、计量单位、工程量、国家地区。</p></article>
+              <article class="flow-step animate-in delay-b"><span class="number">2</span><strong>解析字段</strong><p>提取材料名称、规格型号、品牌要求和施工条件。</p></article>
+              <article class="flow-step animate-in delay-c"><span class="number">3</span><strong>查库召回</strong><p>根据分类、关键词和限制条件访问 SQLite 报价库。</p></article>
+              <article class="flow-step animate-in delay-d"><span class="number">4</span><strong>候选择优</strong><p>结合 RAG 判断相似度，生成匹配理由。</p></article>
+              <article class="flow-step animate-in delay-d"><span class="number">5</span><strong>结果交付</strong><p>输出 JSONL、候选价格、调试信息和复核标记。</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-content">
+            <div class="slide-kicker animate-in">数据设计</div>
+            <h2 class="animate-in delay-a">三张核心表，支撑报价、成本和扩展维护</h2>
+            <div class="ppt-grid three" style="margin-top: 42px;">
+              <article class="ppt-card animate-in delay-b"><strong>项目主索引表</strong><ul><li>专业、分类、项目名称</li><li>项目特征、计量单位、工程量</li><li>唯一索引编号统一关联</li></ul></article>
+              <article class="ppt-card animate-in delay-c"><strong>材料价格表</strong><ul><li>品牌、国家、价格</li><li>支持多品牌、多地区报价</li><li>后续扩展不改主表结构</li></ul></article>
+              <article class="ppt-card animate-in delay-d"><strong>境外费用表</strong><ul><li>人工费、海运费、关税</li><li>反倾销费用单独维护</li><li>适合投标成本测算</li></ul></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-content two-col">
+            <div>
+              <div class="slide-kicker animate-in">演示样例</div>
+              <h2 class="animate-in delay-a">输入自然语言描述，输出可复核的报价候选</h2>
+              <p class="slide-lead animate-in delay-b">重点展示系统不是只返回一个答案，而是返回候选材料、匹配分数、价格、原因和人工确认标记。</p>
+            </div>
+            <div class="mock-window animate-in delay-c">
+              <div class="mock-top"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+              <div class="mock-body">
+                <div class="data-row"><div><strong>东升｜普通水性环氧自流平</strong><br /><span>价格：45.00｜名称和厚度高度一致</span></div><span class="pill">高置信</span></div>
+                <div class="data-row"><div><strong>秀珀｜环氧自流平地坪</strong><br /><span>价格：48.50｜材料类型匹配，规格需确认</span></div><span class="pill warn">需复核</span></div>
+                <div class="data-row"><div><strong>西卡｜环氧地坪系统</strong><br /><span>价格：52.00｜品牌和施工场景可作为备选</span></div><span class="pill warn">备选</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-content">
+            <div class="slide-kicker animate-in">项目资产</div>
+            <h2 class="animate-in delay-a">当前已具备可演示、可迭代、可部署的基础能力</h2>
+            <div class="ppt-grid four" style="margin-top: 42px;">
+              <article class="ppt-card animate-in delay-a"><strong>后端 API</strong><p>FastAPI 提供 health、parse-input、search-db、match 接口。</p></article>
+              <article class="ppt-card animate-in delay-b"><strong>前端页面</strong><p>现有业务演示页可直接调用接口完成解析与匹配。</p></article>
+              <article class="ppt-card animate-in delay-c"><strong>数据链路</strong><p>已有 Excel、CSV、SQLite 数据库和转换脚本。</p></article>
+              <article class="ppt-card animate-in delay-d"><strong>部署基础</strong><p>包含 requirements、Dockerfile、docker-compose 和测试用例。</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-content two-col">
+            <div>
+              <div class="slide-kicker animate-in">阶段价值</div>
+              <h2 class="animate-in delay-a">提升报价效率，同时降低错误匹配和审核成本</h2>
+              <p class="slide-lead animate-in delay-b">系统后续可以继续扩展批量 Excel 上传、更多专业数据库、报价报告导出和人工反馈学习闭环。</p>
+            </div>
+            <div class="ppt-cards">
+              <article class="ppt-card animate-in delay-b"><strong>效率提升</strong><p>减少预算人员反复搜索、筛选、比对材料价格的时间。</p></article>
+              <article class="ppt-card animate-in delay-c"><strong>过程透明</strong><p>每条结果都有调试信息和匹配理由，便于复核。</p></article>
+              <article class="ppt-card animate-in delay-d"><strong>可持续扩展</strong><p>数据库表结构清晰，后续新增品牌、国家、专业类型更容易。</p></article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="hint">← / → / 空格 翻页，Home / End 跳转</div>
+    <div class="dots-nav" id="dotsNav" aria-label="幻灯片分页"></div>
+    <div class="deck-controls">
+      <button class="deck-btn" id="prevBtn" aria-label="上一页">‹</button>
+      <div class="counter" id="counter">1 / 8</div>
+      <button class="deck-btn" id="nextBtn" aria-label="下一页">›</button>
+    </div>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const track = document.querySelector('#slides');
+      const prevBtn = document.querySelector('#prevBtn');
+      const nextBtn = document.querySelector('#nextBtn');
+      const counter = document.querySelector('#counter');
+      const dotsNav = document.querySelector('#dotsNav');
+      const progressBar = document.querySelector('#progressBar');
+      let index = 0;
+
+      slides.forEach((_, slideIndex) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot-btn';
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `跳转到第 ${slideIndex + 1} 页`);
+        dot.addEventListener('click', () => goTo(slideIndex));
+        dotsNav.appendChild(dot);
+      });
+
+      const dots = Array.from(document.querySelectorAll('.dot-btn'));
+
+      function goTo(nextIndex) {
+        index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+        track.style.transform = `translateX(-${index * 100}%)`;
+        slides.forEach((slide, slideIndex) => slide.classList.toggle('active', slideIndex === index));
+        dots.forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === index));
+        counter.textContent = `${index + 1} / ${slides.length}`;
+        progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+      }
+
+      function next() {
+        goTo(index + 1);
+      }
+
+      function prev() {
+        goTo(index - 1);
+      }
+
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+
+      window.addEventListener('keydown', (event) => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+          event.preventDefault();
+          next();
+        }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+          event.preventDefault();
+          prev();
+        }
+        if (event.key === 'Home') goTo(0);
+        if (event.key === 'End') goTo(slides.length - 1);
+      });
+
+      goTo(0);
+    </script>
+  </body>
+</html>

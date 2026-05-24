@@ -1,0 +1,5 @@
+services:
+  app:
+    build: .                    # 或 image: xxx
+    volumes:
+      - ./本地目录:/容器内路径   # 相对路径相对 compose 文件所在目录

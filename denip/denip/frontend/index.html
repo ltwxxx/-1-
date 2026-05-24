@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>报价检索系统</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Quote Search</p>
+          <h1>报价检索系统</h1>
+          <p>输入项目名称和项目特征，后端用 AI 解析需求、独立查库并返回候选产品。</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <form id="quote-form" class="form">
+          <label>项目名称<input name="name" value="普通水性环氧自流平 2mm" required /></label>
+          <label>计量单位<input name="unit" value="m2" /></label>
+          <label>工程量<input name="quantity" type="number" step="0.01" value="1" /></label>
+          <label>国家/地区<input name="country" value="国内" /></label>
+          <label class="wide">项目特征<textarea name="feature" rows="5" required>1、名称：普通水性环氧自流平
+2、规格尺寸：2mm
+3、包含原地面打磨清理</textarea></label>
+          <div class="actions">
+            <button type="button" id="parse-btn">只解析输入</button>
+            <button type="submit">完整匹配</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>解析/调试</h2>
+          <pre id="debug-output">等待请求</pre>
+        </article>
+        <article class="card">
+          <h2>候选结果</h2>
+          <div id="result-table" class="table-wrap">暂无结果</div>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
